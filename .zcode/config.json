@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "enabled": true,
+    "events": {
+      "PreToolUse": [
+        {
+          "matcher": "Write|Edit|NotebookEdit",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${ZCODE_PROJECT_DIR}/.claude/hooks/protect-curated-dirs.ps1\"",
+              "timeout": 15,
+              "statusMessage": "Checking curated-dir rule"
+            },
+            {
+              "type": "command",
+              "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${ZCODE_PROJECT_DIR}/.claude/hooks/session-scope.ps1\"",
+              "timeout": 15,
+              "statusMessage": "Checking session scope"
+            }
+          ]
+        }
+      ],
+      "Stop": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${ZCODE_PROJECT_DIR}/.claude/hooks/verify-repo.ps1\"",
+              "timeout": 60,
+              "statusMessage": "Running repo check"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

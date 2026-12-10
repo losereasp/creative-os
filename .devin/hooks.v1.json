@@ -1,0 +1,48 @@
+{
+  "SessionStart": [
+    {
+      "matcher": "",
+      "hooks": [
+        { "type": "command", "command": "node \"${DEVIN_PROJECT_DIR}/scripts/devin-hooks/session-start.mjs\"", "timeout": 10 }
+      ]
+    }
+  ],
+  "UserPromptSubmit": [
+    {
+      "matcher": "",
+      "hooks": [
+        { "type": "command", "command": "node \"${DEVIN_PROJECT_DIR}/.claude/hooks/skill-router.mjs\"", "timeout": 5 }
+      ]
+    }
+  ],
+  "PreToolUse": [
+    {
+      "matcher": "^exec$",
+      "hooks": [
+        { "type": "command", "command": "node \"${DEVIN_PROJECT_DIR}/scripts/devin-hooks/pre-tool.mjs\"", "timeout": 10 }
+      ]
+    }
+  ],
+  "PostToolUse": [
+    {
+      "matcher": "",
+      "hooks": [
+        { "type": "command", "command": "node \"${DEVIN_PROJECT_DIR}/.claude/hooks/compact-hint.mjs\"", "timeout": 5 }
+      ]
+    },
+    {
+      "matcher": "^(write|edit|notebook_edit)$",
+      "hooks": [
+        { "type": "command", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${DEVIN_PROJECT_DIR}/.claude/hooks/session-scope.ps1\"", "timeout": 15 }
+      ]
+    }
+  ],
+  "Stop": [
+    {
+      "matcher": "",
+      "hooks": [
+        { "type": "command", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${DEVIN_PROJECT_DIR}/.claude/hooks/verify-repo.ps1\"", "timeout": 60 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "dsh-clippy-guard",
+  "version": "0.1.0",
+  "description": "Asks before any tool call writes into the curated folders (context, memory, knowledge, processes) of a Clippy Creative OS repository.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  }
+}

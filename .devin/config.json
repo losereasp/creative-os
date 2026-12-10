@@ -1,0 +1,13 @@
+{
+  "read_config_from": {
+    "claude": false
+  },
+  "permissions": {
+    "ask": [
+      "Write(context/**)",
+      "Write(memory/**)",
+      "Write(knowledge/**)",
+      "Write(processes/**)"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Which skill each creative stage passes through. Human table: processes/creative-os.md#skill-map-by-stage. Read by .claude/hooks/skill-router.mjs.",
+  "stages": [
+    {
+      "stage": "direction",
+      "skills": ["art-director"],
+      "note": "task, audience, message, concept, visual system, static frame hierarchy",
+      "pattern": "concept|art.?direct|visual system|direction|message|hierarchy|meaning"
+    },
+    {
+      "stage": "shot target",
+      "skills": ["shot-prep"],
+      "note": "shot target checklist and Definition of Done before opening DCC tools",
+      "pattern": "new shot|start a shot|shot prep|brief|styleframe|lookdev|frame target"
+    },
+    {
+      "stage": "motion and timing",
+      "skills": ["motion-director"],
+      "note": "beats, movement language, shot order, timing, rhythm, continuity, transitions",
+      "pattern": "animation|animate|motion|timing|rhythm|transition|storyboard|animatic|reel|pacing"
+    },
+    {
+      "stage": "workflow and handoff",
+      "skills": ["creative-os"],
+      "note": "task packet, Context Pack, role boundaries, verified outcome",
+      "pattern": "task packet|context pack|handoff|workflow|creative os"
+    }
+  ]
+}

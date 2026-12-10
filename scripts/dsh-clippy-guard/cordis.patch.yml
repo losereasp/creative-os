@@ -1,0 +1,4 @@
+# clippy-guard bundle patch: inserts the guard row into the host composition.
+- insert:
+    - id: clippy-guard
+      name: 'dsh-clippy-guard'

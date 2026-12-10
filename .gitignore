@@ -1,0 +1,116 @@
+.claude/settings.local.json
+.env
+.env.*
+*.env
+tools/threads/config.json
+tools/linkedin/config.json
+tools/instagram/config.json
+tools/youtube/client_secret.json
+tools/youtube/config.json
+tools/youtube/token.json
+*.log
+node_modules/
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+workspace/2026-07-07_fab-model-extractor/DemonZ-Ripper/
+
+# Generated Graphify output is local cache; regenerate it instead of committing it.
+graphify-out/
+workspace/**/graphify-out/
+
+# Disposable local exports and one-off tooling/build scratch.
+.tmp-*/
+.tmp_*/
+/.tmp/
+/pip-*/
+tmp/
+workspace/**/__pycache__/
+workspace/**/.godot/
+.agents/skills/*/eval/__pycache__/
+__pycache__/
+# New reproducible task dumps/captures only; never the sole copy of evidence or sources.
+workspace/**/_scratch/
+
+# Heavy production media stays local. Git keeps lightweight still previews only.
+*.mov
+*.mp4
+*.wav
+*.mp3
+*.rar
+*.aep
+
+# Selected stills above the 5 MiB review threshold remain local.
+workspace/2026-07-26_nikita-game-visuals/gen/OP3_target_gpt.png
+workspace/2026-07-26_nikita-game-visuals/gen/OP4_TARGET.png
+workspace/2026-08-06_wasl-pos-promo/figma/Scroll 1920.png
+workspace/2026-06-25_cg-kungfu-env-project/final/Iaroslav_Marchenkov_v01.png
+workspace/2026-06-25_cg-kungfu-env-project/presentation-assets/07.1.png
+workspace/2026-06-25_cg-kungfu-env-project/review-candidates/5.png
+workspace/2026-06-25_cg-kungfu-env-project/review-candidates/6.png
+workspace/2026-10-31_local-3d-pipeline/artifacts/bake_basecolor.png
+workspace/2026-10-31_local-3d-pipeline/artifacts/bake_roughness.png
+workspace/2026-11-08_ahangama-coffee-reel/references/brand/unique_07.jpg
+
+# Generated review caches are reproducible from the checked-in scripts.
+workspace/2026-08-10_kure-july-recap/reference/2_frame_by_frame/
+workspace/2026-08-10_kure-july-recap/storyboard-assets/ae-previs-frames/
+workspace/2026-08-13_kure-tear-opening/*_preview_frames/
+workspace/2026-08-13_kure-tear-opening/preview_frames/
+workspace/2026-08-06_wasl-pos-promo/test/
+
+# graphify-corpus is a machine-local symlink farm into workspace/; committing it
+# would store duplicate content (git follows symlinks on add). check.ps1 validates it.
+graphify-corpus/
+
+# Large local-only production archive. It includes source backups and renders that do not belong in Git.
+workspace/_archive/2026-07-30_folding-map/
+
+# Breakdown audit captures, proxies, manifests, and tool dumps are generated from external or
+# desktop-derived evidence. Keep only the durable README and audit plan in Git.
+workspace/2026-08-29_last-mechanic-breakdown-audit/**
+!workspace/2026-08-29_last-mechanic-breakdown-audit/
+!workspace/2026-08-29_last-mechanic-breakdown-audit/README.md
+!workspace/2026-08-29_last-mechanic-breakdown-audit/audit.md
+
+# Machine-local DeepSeek Harness session overlay; never shared across machines.
+AGENTS.local.md
+
+# Archived project binaries stay local-only; git keeps archive docs and scripts.
+workspace/_archive/**/*.png
+workspace/_archive/**/*.jpg
+workspace/_archive/**/*.jpeg
+workspace/_archive/**/*.webp
+workspace/_archive/**/*.gif
+workspace/_archive/**/*.bmp
+workspace/_archive/**/*.tif
+workspace/_archive/**/*.tiff
+workspace/_archive/**/*.psd
+workspace/_archive/**/*.exr
+workspace/_archive/**/*.blend
+workspace/_archive/**/*.glb
+
+# PureRef reference boards remain local (often 100+ MiB).
+*.pur
+
+# Local tool runtimes and downloaded vendor python packages.
+workspace/**/tools/python/
+
+# Android build intermediates, local gradle caches, SDK tools and packages.
+workspace/**/build/
+workspace/**/.gradle/
+workspace/**/local.properties
+workspace/**/tools/platform-tools/
+workspace/**/tools/platform-tools.zip
+*.apk
+
+# Claude Code only loads skills from .claude/skills/, never from .agents/skills/, so
+# that directory is a junction mirror of the skills listed in .claude/skills-mirror.txt.
+# Git follows junctions and would commit a second copy of every mirrored skill, so the
+# whole mirror stays uncommitted; the skills themselves are tracked in .agents/skills/.
+# Recreate after a fresh clone: .claude\rebuild-skill-links.ps1 (see AGENTS.md > Toolkit).
+# check.ps1 fails if anything here is a plain directory instead of a junction.
+.claude/skills/
+
+# Devin machine-local overrides (personal permissions, local MCP servers with secrets).
+.devin/config.local.json
+.devin/mcp_config.local.json

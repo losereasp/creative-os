@@ -1,0 +1,25 @@
+{
+  "clippy-curated-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|write_to_file|edit_file|replace_file_content|multi_replace_file_content|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ../scripts/agy-hooks/pre-tool.mjs",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "clippy-repo-check": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ../scripts/agy-hooks/stop-check.mjs",
+        "timeout": 60
+      }
+    ]
+  }
+}
